@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+:root {
+    --primary: #00bcd4;
+    --dark: #111;
+    --light: #f4f7fb;
+    --glass: rgba(255, 255, 255, 0.75);
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0f7fa, #f5f5f5);
+    color: #333;
+}
+header {
+    background: linear-gradient(135deg, #00bcd4, #0097a7);
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+header img {
+    width: 150px;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-size: 2.3rem;
+}
+
+header h3 {
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+header p {
+    margin-top: 10px;
+}
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: white;
+    color: #0097a7;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #0097a7;
+    color: white;
+    transform: translateY(-3px);
+}
+section {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 40px;
+    background: var(--glass);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #0097a7;
+}
+.skills {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.skills span {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+}
+
+.skills span:hover {
+    transform: scale(1.1);
+}
+.project-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+.calculator input {
+    width: 250px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.calculator button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calculator button:hover {
+    background: #0097a7;
+}
+
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+form button {
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: var(--dark);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #333;
+}
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+@media (max-width: 768px) {
+    section {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <img src="vely.PNG" alt="Profile Picture">
+    <h1>Ismael Hassane Kara</h1>
+    <h3>Frontend Developer</h3>
+    <p>Building responsive and interactive web interfaces</p>
+    <a href="#projects" class="btn">View My Work</a>
+</header>
+<section>
+    <h2>About Me</h2>
+    <p>
+        I am a Computer Science student at INES Ruhengeri.
+        I am passionate about frontend development and UI engineering.
+        My goal is to become a professional web developer.
+    </p>
+    <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>GitHub</span>
+        <span>Bootstrap</span>
+    </div>
+</section>
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+        <h3>Student Management System</h3>
+        <p>Manages student records digitally.</p>
+        <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+    </div>
+    <div class="project-card">
+        <h3>Simple Calculator</h3>
+        <p>Performs arithmetic operations with validation.</p>
+        <p><strong>Technologies:</strong> JavaScript</p>
+    </div>
+    <div class="project-card">
+        <h3>Personal Blog</h3>
+        <p>Responsive static blog design.</p>
+        <p><strong>Technologies:</strong> HTML, CSS</p>
+    </div>
+</section>
+<section class="calculator">
+    <h2>Student GPA Calculator</h2>
+    <input type="number" id="marks" placeholder="Enter marks (0-100)">
+    <br>
+    <button onclick="calculateGPA()">Calculate GPA</button>
+    <p id="result"></p>
+</section>
+<section>
+    <h2>Download CV</h2>
+    <p style="text-align:center;">
+        <a href="#" class="btn">Download CV</a>
+    </p>
+</section>
+<section>
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+<footer>
+    <p>&copy; <span id="year"></span> Ismael Hassane Kara</p>
+</footer>
+<script>
+/* GPA CALCULATOR */
+function calculateGPA() {
+    const marks = Number(document.getElementById("marks").value);
+    const result = document.getElementById("result");
+
+    if (isNaN(marks) || marks < 0 || marks > 100) {
+        result.textContent = "❌ Please enter valid marks (0–100)";
+        result.style.color = "red";
+        return;
+    }
+
+    let gpa, grade;
+
+    if (marks >= 80) {
+        gpa = 4.0;
+        grade = "First Class";
+    } else if (marks >= 70) {
+        gpa = 3.5;
+        grade = "Second Upper";
+    } else if (marks >= 60) {
+        gpa = 3.0;
+        grade = "Second Lower";
+    } else if (marks >= 50) {
+        gpa = 2.5;
+        grade = "Pass";
+    } else {
+        gpa = 0.0;
+        grade = "Fail";
+    }
+
+    result.textContent = `✅ GPA: ${gpa} (${grade})`;
+    result.style.color = "green";
+}
+
+/* FOOTER YEAR */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* CONTACT FORM */
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!name || !email) {
+        alert("⚠️ Please fill in all required fields");
+        return;
+    }
+
+    alert(`✅ Thank you ${name}, your message has been sent!`);
+    this.reset();
+});
+</script>
+
+</body>
+</html>
